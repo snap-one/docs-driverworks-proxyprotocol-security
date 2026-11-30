@@ -1691,7 +1691,7 @@ Defaults to true.</p>
 </thead><tbody>
 <tr>
 <td>str</td>
-<td>PROMPT: The prompt string that will show up above the keypad on the Navigator string.</td>
+<td>PROMPT: The prompt string that will show up above the keypad on the Navigator screen.</td>
 </tr>
 <tr>
 <td>str</td>
@@ -1703,13 +1703,15 @@ Defaults to true.</p>
 </tr>
 <tr>
 <td>bool</td>
-<td>MASK_DATA: “true&quot; if the information being entered on the screen (such as a user code) should not be readable. If the flag is true, then each character will show up on the Navigator screen as a dot.</td>
+<td>MASK_DATA: &quot;true&quot; if the information being entered on the screen (such as a user code) should not be readable. If the flag is true, then each character will show up on the Navigator screen as a dot. See the note below.</td>
 </tr>
 <tr>
 <td>str</td>
 <td>INTERFACE_ID: Unique identification string for one of the UIs that the prompt will appear on.</td>
 </tr>
 </tbody></table>
+
+<p>Note: MASK_DATA = false is not currently supported by the Control4 apps. The iOS and Android apps always mask keypad entries for this notification, whatever MASK_DATA is set to. Continue to send MASK_DATA with the value you want, so that your driver works as intended when the apps add support.</p>
 <h3 id='security-panel-notifications-request_additional_panel_info-example'>Example</h3><div class="highlight"><pre class="highlight lua tab-lua"><code><span class="n">C4</span><span class="p">:</span><span class="n">SendToProxy</span><span class="p">(</span><span class="n">TargetBindingID</span><span class="p">,</span> <span class="s2">"REQUEST_ADDITIONAL_PANEL_INFO"</span><span class="p">,</span> <span class="p">{</span> <span class="n">PROMPT</span> <span class="o">=</span>
 <span class="n">promptstring</span><span class="p">,</span> <span class="n">INFO_STRING</span> <span class="o">=</span> <span class="n">infostring</span><span class="p">,</span> <span class="n">FUNCTION_NAME</span> <span class="o">=</span> <span class="n">functionstring</span><span class="p">,</span> <span class="n">MASK_DATA</span> <span class="o">=</span> <span class="kc">true</span><span class="p">,</span> <span class="n">INTERFACE_ID</span> <span class="o">=</span> <span class="n">interfaceid</span> <span class="p">},</span> <span class="s2">"NOTIFY"</span><span class="p">)</span>
 </code></pre></div>
@@ -2174,7 +2176,7 @@ Fired when the partition state changes</p>
 <h3 id='security-partition-notifications-partition_state_init-example'>Example</h3><div class="highlight"><pre class="highlight lua tab-lua"><code><span class="n">C4</span><span class="p">:</span><span class="n">SendToProxy</span><span class="p">(</span><span class="n">TargetBindingID</span><span class="p">,</span> <span class="s2">"PARTITION_STATE_INIT"</span><span class="p">,</span> <span class="p">{</span> <span class="n">STATE</span> <span class="o">=</span> <span class="s2">"ALARM"</span><span class="p">,</span> <span class="n">TYPE</span> <span class="o">=</span> <span class="s2">"BURGLARY"</span><span class="p">,</span> <span class="n">DELAY_TIME_TOTAL</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="n">DELAY_TIME_REMAINING</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">CODE_REQUIRED_TO_CLEAR</span> <span class="o">=</span> <span class="kc">true</span><span class="p">},</span> <span class="s2">"NOTIFY"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id='security-partition-notifications-request_additional_info'>REQUEST_ADDITIONAL_INFO</h2>
-<p>This notification allowS two-way communication with the keypad.  This command will cause Navigator to bring up the keypad screen with the prompt string.  After the user types in something on the keypad, it will be returned to the driver through the ADDITIONAL_INFO command.</p>
+<p>This notification allows two-way communication with the keypad.  This command will cause Navigator to bring up the keypad screen with the prompt string.  After the user types in something on the keypad, it will be returned to the driver through the ADDITIONAL_INFO command.</p>
 
 <table><thead>
 <tr>
@@ -2184,31 +2186,33 @@ Fired when the partition state changes</p>
 </tr>
 </thead><tbody>
 <tr>
-<td>INFO STRING</td>
+<td>PROMPT</td>
 <td>STR</td>
-<td>This is a string that will not be shown to the user, but will be returned with the ADDITIONAL\_INFO command.  It provides a way for information to be built up through multiple iterations of calls to <code>REQUEST_ADDITIONAL_INFO</code></td>
+<td>The prompt string that will show up above the keypad on the Navigator screen.</td>
 </tr>
 <tr>
-<td>FUNCTION NAME</td>
+<td>INFO_STRING</td>
 <td>STR</td>
-<td>This will not be shown to the user but will also be returned with the ADDITIONAL INFO command. It is the function name of the handler in the driver code that should be called when the new information arrives.</td>
+<td>This is a string that will not be shown to the user, but will be returned with the ADDITIONAL_INFO command.  It provides a way for information to be built up through multiple iterations of calls to <code>REQUEST_ADDITIONAL_INFO</code>.</td>
 </tr>
 <tr>
-<td>MASK\_DATA:</td>
+<td>FUNCTION_NAME</td>
 <td>STR</td>
-<td>“true&quot; if the information being entered on the screen (such as a user code) should not be readable. If the flag is true, then each character will show up on the Navigator screen as a dot.</td>
+<td>This will not be shown to the user but will also be returned with the ADDITIONAL_INFO command. It is the function name of the handler in the driver code that should be called when the new information arrives.</td>
 </tr>
 <tr>
-<td>INTERFACE ID</td>
+<td>MASK_DATA</td>
 <td>BOOL</td>
-<td>Commands received from Director will have an interface\_id string sent as one of the parameters.  This is a unique string that identifies where the command originated. When a response such as a failure is sent, it should only display on the UI that originated the command.  To support this, the INTERFACE ID string is sent back with the notification. Only the original UI will show the results of this notification.</td>
+<td>&quot;true&quot; if the information being entered on the screen (such as a user code) should not be readable. If the flag is true, then each character will show up on the Navigator screen as a dot. See the note below.</td>
 </tr>
 <tr>
-<td>INTERFACE ID</td>
+<td>INTERFACE_ID</td>
 <td>STR</td>
-<td>Commands received from Director will have an interface\_id string sent as one of the parameters.  This is a unique string that identifies where the command originated. When a response such as a failure is sent, it should only display on the UI that originated the command.  To support this, the INTERFACE ID string is sent back with the notification. Only the original UI will show the results of this notification.</td>
+<td>Commands received from Director will have an interface_id string sent as one of the parameters.  This is a unique string that identifies where the command originated. When a response such as a failure is sent, it should only display on the UI that originated the command.  To support this, the INTERFACE_ID string is sent back with the notification. Only the original UI will show the results of this notification.</td>
 </tr>
 </tbody></table>
+
+<p>Note: MASK_DATA = false is not currently supported by the Control4 apps. The iOS and Android apps always mask keypad entries for this notification, whatever MASK_DATA is set to. Continue to send MASK_DATA with the value you want, so that your driver works as intended when the apps add support.</p>
 <h3 id='security-partition-notifications-request_additional_info-example'>Example</h3><div class="highlight"><pre class="highlight lua tab-lua"><code><span class="n">C4</span><span class="p">:</span><span class="n">SendToProxy</span><span class="p">(</span><span class="n">TargetBindingID</span><span class="p">,</span> <span class="s2">"REQUEST_ADDITIONAL_INFO"</span><span class="p">,</span> <span class="p">{</span> <span class="n">PROMPT</span> <span class="o">=</span>
 <span class="n">promptstring</span><span class="p">,</span> <span class="n">INFO_STRING</span> <span class="o">=</span> <span class="n">infostring</span><span class="p">,</span> <span class="n">FUNCTION_NAME</span> <span class="o">=</span> <span class="n">functionstring</span><span class="p">,</span> <span class="n">MASK_DATA</span> <span class="o">=</span> <span class="kc">true</span><span class="p">,</span> <span class="n">INTERFACE_ID</span> <span class="o">=</span> <span class="n">interfaceid</span> <span class="p">},</span> <span class="s2">"NOTIFY"</span><span class="p">)</span>
 </code></pre></div>

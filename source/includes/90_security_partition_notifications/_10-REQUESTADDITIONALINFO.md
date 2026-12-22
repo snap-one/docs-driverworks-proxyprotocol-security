@@ -11,7 +11,7 @@ This notification allows two-way communication with the keypad.  This command wi
 | MASK\_DATA     | BOOL | "true" if the information being entered on the screen (such as a user code) should not be readable. If the flag is true, then each character will show up on the Navigator screen as a dot. Defaults to false if it is not sent, so always send true when you ask for a user code or other private information. See the note below. |
 | INTERFACE\_ID  | STR  | Commands received from Director will have an interface\_id string sent as one of the parameters.  This is a unique string that identifies where the command originated. When a response such as a failure is sent, it should only display on the UI that originated the command.  To support this, the INTERFACE\_ID string is sent back with the notification. Only the original UI will show the results of this notification. |
 
-Note: MASK\_DATA = false is not currently supported by the Control4 apps. The iOS and Android apps always mask keypad entries for this notification, whatever MASK\_DATA is set to. Continue to send MASK\_DATA with the value you want, so that your driver works as intended when the apps add support.
+Note: MASK\_DATA = false requires version 426.51 or later of the Control4 app. App versions without this support always mask keypad entries, whatever MASK\_DATA is set to.
 
 
 ### Example

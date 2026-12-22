@@ -12,7 +12,7 @@ This is a notification that can allow two-way communication with the keypad.  Th
 | str | INTERFACE\_ID: Unique identification string for one of the UIs that the prompt will appear on. |
 
 
-Note: MASK\_DATA = false is not currently supported by the Control4 apps. The iOS and Android apps always mask keypad entries for this notification, whatever MASK\_DATA is set to. Continue to send MASK\_DATA with the value you want, so that your driver works as intended when the apps add support.
+Note: MASK\_DATA = false requires version 426.51 or later of the Control4 app. App versions without this support always mask keypad entries, whatever MASK\_DATA is set to.
 
 
 ### Example
